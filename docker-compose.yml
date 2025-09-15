@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # -------------------- Frontend Service (Vue.js + Nginx) --------------------
+  # Assuming your Vue.js project is in the 'frontend' folder
+  frontend:
+    build:
+      context: ./mahip-fonteng
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80" # Map Host Port 80 (HTTP) to Container Port 80 (Nginx)
+    depends_on:
+      # Nginx frontend might need to know if backend is up for proxying
+      # but it's not a strict dependency for serving static files.
+      # However, for API calls, it will need the backend to be available.
+      backend:
+        condition: service_healthy # Wait until backend is healthy
+    restart: unless-stopped
+    networks:
+      - app_network
+
+
+
+
+# -------------------- Define Networks --------------------
+networks:
+  app_network:
+    driver: bridge
+

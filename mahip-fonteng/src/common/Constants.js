@@ -1,0 +1,1 @@
+export const MaHIP_API_BASE_URL = 'http://61.19.146.65:8080';
